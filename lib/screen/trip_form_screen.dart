@@ -10,8 +10,29 @@ class TripFormScreen extends StatelessWidget {
   final budgetCtrl = TextEditingController();
 
   final List<String> interests = [
-    'Beaches', 'Adventure', 'Food', 'Culture',
-    'Nature', 'Nightlife', 'Shopping', 'History',
+    'Adventure',
+    'Food',
+    'Culture',
+    'Nature',
+    'Nightlife',
+    'Shopping',
+    'History',
+    'Temples',
+    'Spirituality',
+    'Partying',
+    'Wildlife',
+    'Trekking',
+    'Road Trips',
+    'Photography',
+    'Museums',
+    'Architecture',
+    'Local Markets',
+    'Relaxation',
+    'Camping',
+    'Water Sports',
+    'Honeymoon',
+    'Family Fun',
+    'Hidden Gems',
   ];
   final List<String> styles = ['Budget', 'Comfort', 'Luxury'];
 
@@ -153,26 +174,117 @@ class TripFormScreen extends StatelessWidget {
             SizedBox(height: 32),
 
             // Generate Button
+
+            // Replace your Generate Button section with this validated version.
+
             Obx(() => SizedBox(
               width: double.infinity,
               height: 56,
               child: ElevatedButton.icon(
                 icon: ctrl.isGenerating.value
-                    ? SizedBox(
-                  width: 20, height: 20,
+                    ? const SizedBox(
+                  width: 20,
+                  height: 20,
                   child: CircularProgressIndicator(
-                      color: Colors.white, strokeWidth: 2),
+                    color: Colors.white,
+                    strokeWidth: 2,
+                  ),
                 )
-                    : Icon(Icons.auto_awesome, color: Colors.white),
+                    : const Icon(Icons.auto_awesome, color: Colors.white),
                 label: Text(
                   ctrl.isGenerating.value
-                      ? 'Generating...' : 'Generate Itinerary',
-                  style: TextStyle(fontSize: 16),
+                      ? 'Generating...'
+                      : 'Generate Itinerary',
+                  style: const TextStyle(fontSize: 16),
                 ),
                 onPressed: ctrl.isGenerating.value
-                    ? null : ctrl.generateItinerary,
+                    ? null
+                    : () async {
+                  // Destination validation
+                  if (destCtrl.text.trim().isEmpty) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'Please enter a destination.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // Start date validation
+                  if (ctrl.startDate.value == null) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'Please select a start date.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // End date validation
+                  if (ctrl.endDate.value == null) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'Please select an end date.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // Date order validation
+                  if (ctrl.endDate.value!
+                      .isBefore(ctrl.startDate.value!)) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'End date cannot be before start date.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // Budget validation
+                  final budget =
+                  double.tryParse(budgetCtrl.text.trim());
+
+                  if (budget == null || budget <= 0) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'Please enter a valid budget greater than 0.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // Interests validation
+                  if (ctrl.selectedInterests.isEmpty) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'Please select at least one interest.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // Travel style validation
+                  if (ctrl.travelStyle.value.isEmpty) {
+                    Get.snackbar(
+                      'Validation Error',
+                      'Please select a travel style.',
+                      snackPosition: SnackPosition.TOP,
+                    );
+                    return;
+                  }
+
+                  // Save validated values
+                  ctrl.destination.value =
+                      destCtrl.text.trim();
+                  ctrl.budget.value = budget;
+
+                  // Generate itinerary
+                  await ctrl.generateItinerary();
+                },
               ),
             )),
+
             SizedBox(height: 20),
           ],
         ),

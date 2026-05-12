@@ -43,14 +43,7 @@ class WeatherScreen extends StatelessWidget {
               weather.fetchWeather(city);
             },
           )
-              : Padding(
-            padding: EdgeInsets.all(16),
-            child: SizedBox(
-              width: 20, height: 20,
-              child: CircularProgressIndicator(
-                  strokeWidth: 2, color: AppColors.primary),
-            ),
-          )),
+              : SizedBox()),
         ],
       ),
 

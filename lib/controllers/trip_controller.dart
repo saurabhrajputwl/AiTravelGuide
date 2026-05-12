@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/trip_models.dart';
+import '../routes/app_routes.dart';
 import '../services/firebase_services.dart';
 
 import '../services/gemini_services.dart';
@@ -95,7 +96,11 @@ class TripController extends GetxController {
       );
       await _firebase.saveTrip(savedTrip);
 
-      Get.toNamed('/itinerary');
+      // Get.toNamed('/itinerary');
+      Get.toNamed(
+        AppRoutes.itinerary,
+        arguments: destination.value,
+      );
     } catch (e,stackTrace) {
       print('Generate itinerary error: $e');
 

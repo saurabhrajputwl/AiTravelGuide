@@ -20,15 +20,58 @@ class HomeScreen extends StatelessWidget {
             Text('Welcome To AI TravelGuide',
                 style: TextStyle(fontSize: 14,
                     color: AppColors.textGrey)),
-            Obx(() => Text(
-              auth.user.value?.displayName ??
-                  auth.user.value?.email?.split('@').first ??
-                  'Traveler',
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            )),
+            Obx(() {
+              final user = auth.user.value;
+
+              // Prefer displayName if it exists and is not empty
+              final displayName = user?.displayName?.trim();
+              if (displayName != null && displayName.isNotEmpty) {
+                return Text(
+                  displayName,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    color: Colors.black,
+                    fontStyle: FontStyle.italic,
+                    // fontWeight: FontWeight.bold,
+                  ),
+                );
+              }
+
+              // Otherwise use the email username if available
+              final email = user?.email?.trim();
+              if (email != null && email.isNotEmpty) {
+                return Text(
+                  email.split('@').first,
+                  style: const TextStyle(
+                    fontStyle: FontStyle.italic,
+                    fontSize: 18,
+                    color: Colors.black,
+                    // fontWeight: FontWeight.bold,
+                  ),
+                );
+              }
+
+              // Final fallback
+              return const Text(
+                'Traveler',
+                style: TextStyle(
+                  fontStyle: FontStyle.italic,
+                  fontSize: 18,
+                  color: Colors.black,
+                  // fontWeight: FontWeight.bold,
+                ),
+              );
+            }),
+            // Obx(() => Text(
+            //   auth.user.value?.displayName ??
+            //       auth.user.value?.email?.split('@').first ??
+            //       'Traveler',
+            //   style: const TextStyle(
+            //     fontSize: 18,
+            //     color: Colors.black,
+            //     fontWeight: FontWeight.bold,
+            //   ),
+            // )),
             // Obx(() => Text(
             //     auth.userName.value,
             //     // auth.userName,
@@ -95,7 +138,11 @@ class HomeScreen extends StatelessWidget {
                 ),
                 onTap: () {
                   trip.currentTrip.value = t;
-                  Get.toNamed(AppRoutes.itinerary);
+                  // Get.toNamed(AppRoutes.itinerary);
+                  Get.toNamed(
+                    AppRoutes.itinerary,
+                    arguments: t.destination,
+                  );
                 },
               ),
             );

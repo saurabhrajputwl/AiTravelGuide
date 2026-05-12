@@ -25,7 +25,13 @@ class AppRoutes {
     GetPage(name: login,     page: () => LoginScreen()),
     GetPage(name: home,      page: () => HomeScreen()),
     GetPage(name: tripForm,  page: () => TripFormScreen()),
-    GetPage(name: itinerary, page: () => ItineraryScreen()),
+    // GetPage(name: itinerary, page: () => ItineraryScreen()),
+    GetPage(
+      name: itinerary,
+      page: () => ItineraryScreen(
+        destination: Get.arguments as String,
+      ),
+    ),
     GetPage(name: weather,   page: () => WeatherScreen()),
     GetPage(name: chat,      page: () => ChatScreen()),
   ];

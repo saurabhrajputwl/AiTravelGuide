@@ -7,8 +7,15 @@ import '../core/constants/app_colors.dart';
 import '../routes/app_routes.dart';
 
 class ItineraryScreen extends StatelessWidget {
+  final String? destination;
+  ItineraryScreen({
+    Key? key,
+     this.destination = "EMPTY",
+  }) : super(key: key);
   final trip    = Get.find<TripController>();
   final weather = Get.put(WeatherController());
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -16,19 +23,21 @@ class ItineraryScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Obx(() => Text(
-          trip.destination.value.isEmpty
-              ? (trip.currentTrip.value?.destination ?? 'Itinerary')
-              : trip.destination.value,
-        )),
+        // title: Obx(() => Text(
+        //   trip.destination.value.isEmpty
+        //       ? (trip.currentTrip.value?.destination ?? 'Itinerary')
+        //       : trip.destination.value,
+        // )),
         actions: [
           IconButton(
             icon: Icon(Icons.cloud_outlined),
             onPressed: () {
-              final city = trip.destination.value.isNotEmpty
-                  ? trip.destination.value
-                  : (trip.currentTrip.value?.destination ?? '');
-              weather.fetchWeather(city);
+              final city = (destination?.isNotEmpty ?? false)
+                  ? destination?.trim()
+                  : (trip.destination.value.trim().isNotEmpty
+                  ? trip.destination.value.trim()
+                  : (trip.currentTrip.value?.destination.trim() ?? ''));
+              weather.fetchWeather(city!);
               Get.toNamed(AppRoutes.weather);
             },
           ),
@@ -69,23 +78,19 @@ class ItineraryScreen extends StatelessWidget {
           SizedBox(height: 16),
           // Packing + Safety
 
-          Row(
+          Column(
             children: [
-              Expanded(
-                child: Obx(() => _InfoCard(
-                  title: 'Packing',
-                  icon: Icons.backpack_outlined,
-                  items: trip.packingList.toList(),
-                )),
-              ),
+              Obx(() => _InfoCard(
+                title: 'Packing',
+                icon: Icons.backpack_outlined,
+                items: trip.packingList.toList(),
+              )),
               SizedBox(width: 12),
-              Expanded(
-                child: Obx(() => _InfoCard(
-                  title: 'Safety Tips',
-                  icon: Icons.shield_outlined,
-                  items: trip.safetyTips.toList(),
-                )),
-              ),
+              Obx(() => _InfoCard(
+                title: 'Safety Tips',
+                icon: Icons.shield_outlined,
+                items: trip.safetyTips.toList(),
+              )),
             ],
           ),
           // Row(children: [
@@ -188,9 +193,13 @@ class _DayCard extends StatelessWidget {
                 //           fontSize: 12, fontWeight: FontWeight.bold)),
                 // ),
                 SizedBox(width: 10),
-                Text(day['title'] ?? 'Day ${day['day']}',
-                    style: TextStyle(fontWeight: FontWeight.bold,
-                        color: AppColors.primaryDark)),
+                Flexible(
+                  child: Text(day['title'] ?? 'Day ${day['day']}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontWeight: FontWeight.bold,
+                          color: AppColors.primaryDark)),
+                ),
               ],
             ),
           ),

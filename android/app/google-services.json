@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "859023421507",
+    "project_id": "ai-travelguide-1446c",
+    "storage_bucket": "ai-travelguide-1446c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:859023421507:android:5a7e561087641a98eb24f6",
+        "android_client_info": {
+          "package_name": "com.example.ai_travelguide"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADaTsDApUDh1v5h_nRV0Rq-mpApqwTEjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
